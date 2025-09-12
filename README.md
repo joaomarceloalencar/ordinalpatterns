@@ -1,0 +1,19 @@
+# ordinalPatterns
+## Ordinal Patterns Transformations
+
+This is the repository for the R package ordinalPatterns, which 
+provides functions for the Ordinal Patterns Transformations, a
+symbolic representation of time series, originally proposed by Bandt and Pompe
+(2002, <doi:10.1103/PhysRevLett.88.174102>), that is able to capture the
+underlying time series dynamics. 
+
+This package provides efficient functions, through implementations in C++ with
+the Rcpp package, for the main time series transformation and their derived
+transformations: the Ordinal Patterns Probability Distribution, discussed in
+Rosso et al (2007, <doi:10.1103/PhysRevLett.99.154102>) and the Ordinal
+Patterns Transition Graph, detailed in Borges et al. (2019,
+<doi:10.1016/j.amc.2019.06.068>). Functions for extracting information theory
+measures from these transformations and for their visualization are also
+proposed.
+
+
