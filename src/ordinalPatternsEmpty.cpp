@@ -1,0 +1,48 @@
+#include <Rcpp.h>
+
+using namespace Rcpp;
+using namespace std;
+
+//' Creates an empty map of patterns
+//' 
+//' This function computes a map <pattern, 0> with empty values for each
+//' one of the D! patterns, that will be used for counting the frequency of
+//' patterns.
+//'  
+//' @param D The embedding dimension
+//'
+//' @return A map with 0 values for each pattern
+//' 
+// [[Rcpp::export]]
+std::map<std::string, int> ordinalPatternsEmpty(int D=3)
+{
+    std::map<std::string, int> perms;
+
+    int i, itens[D];
+
+    // initializing the list of itens
+    for(i = 0; i < D; i++)
+    {
+        itens[i] = i+1;
+    }
+
+    String s;
+    
+    //auto start = high_resolution_clock::now(); 
+    
+    // create each permutation and initialize it with 0
+    do {
+        s = "";
+        for(i = 0; i < D; i++)
+        {
+            s += std::to_string(itens[i]);
+        }
+        perms[s] = 0;
+    } while ( std::next_permutation(itens,itens+D) );
+
+    //auto stop = high_resolution_clock::now();  
+    //auto duration = duration_cast<microseconds>(stop - start); 
+    //Rcout << "\t\tTIME EMPTY: " << duration.count() << " seconds" << endl;
+
+    return perms;
+}

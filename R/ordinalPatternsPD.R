@@ -1,0 +1,32 @@
+#' Ordinal Patterns Probability Distribution
+#'
+#' This function computes the Ordinal Patterns Probability Distribution of a
+#' given time series.
+#'
+#' @param x The time series (univariate vector) or the pre-computed symbols
+#' @param D The embedding dimension (size of sliding window)
+#' @param tau The embedding delay ('step' value)
+#'
+#' @return A data frame containing: the D! patterns, their frequency, and their
+#'  probabilities (normalized by the sum).
+#'
+#' @export
+ordinalPatternsPD <- function(x, D = 3, tau = 1)
+{
+    # NOTE: the verification of the type of 'x' is made in the C++ version
+    # of ordinalPatternsFreq function
+
+    # counting the patterns in Rcpp
+    perms <- ordinalPatternsFreq(x, D, tau)
+
+    # the names for the permutations
+    perms_n <- names(perms)
+
+    # the returning format
+    output <- data.frame(
+        patterns = perms_n,
+        frequencies = perms,
+        probabilities = perms / sum(perms)
+    )
+    return(output)
+}

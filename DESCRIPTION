@@ -1,0 +1,27 @@
+Package: ordinalPatterns
+Type: Package
+Title: Ordinal Patterns Transformations
+Version: 0.1
+Date: 2025-09-11
+Authors@R: 
+    c(person("Joao", "Borges", role = c("aut", "cre"), email =
+        "joao.borges@ufrn.br", comment = c(ORCID = "0000-0001-6497-1613")))
+Description: Provides functions for the Ordinal Patterns Transformations, a
+ symbolic representation of time series, originally proposed by Bandt and Pompe
+ (2002, <doi:10.1103/PhysRevLett.88.174102>), that is able to capture the
+ underlying time series dynamics. This package provides efficient functions,
+ through implementations in C++ with the Rcpp package, for the main time series
+ transformation and their derived transformations: the Ordinal Patterns
+ Probability Distribution, discussed in Rosso et al (2007,
+ <doi:10.1103/PhysRevLett.99.154102>) and the Ordinal Patterns Transition
+ Graph, detailed in Borges et al. (2019, <doi:10.1016/j.amc.2019.06.068>).
+ Functions for extracting information theory measures from these
+ transformations and for their visualization are also proposed.
+License: GPL (>= 2)
+Encoding: UTF-8
+Roxygen: list(markdown = TRUE)
+RoxygenNote: 7.3.2
+Imports: 
+    Rcpp (>= 1.0.14),
+    igraph
+LinkingTo: Rcpp
