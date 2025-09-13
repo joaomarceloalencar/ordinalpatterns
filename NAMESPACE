@@ -1,3 +1,4 @@
 useDynLib(ordinalPatterns, .registration=TRUE)
 importFrom(Rcpp, evalCpp)
+importFrom(igraph, is_igraph, E, which_loop, delete_vertices, graph_from_adjacency_matrix)
 exportPattern("^[[:alpha:]]+")
