@@ -20,7 +20,7 @@
 #'
 #' @examples
 #' # a case where only tau = 1 is possible
-#' checkOPMaxTau(n = 10, D = 3, num = 8)
-checkOPMaxTau <- function(n, D, num = 1) {
+#' check_max_tau(n = 10, D = 3, num = 8)
+check_max_tau <- function(n, D, num = 1) {
     return(ceiling((n - (num - 1)) / (D - 1) - 1))
 }
