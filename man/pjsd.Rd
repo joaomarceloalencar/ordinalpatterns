@@ -31,8 +31,8 @@ such that wP + wQ = 1.
 \examples{
 x <- rnorm(1000)
 y <- rnorm(1000)
-P <- ordinalPatternsPD(x)
-Q <- ordinalPatternsPD(y)
+P <- op_pd(x)
+Q <- op_pd(y)
 pjsd(P$probabilities, Q$probabilities)
 
 }

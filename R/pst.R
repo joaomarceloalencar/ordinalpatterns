@@ -30,13 +30,13 @@
 #' x <- rnorm(1000)
 #' pst(x)
 #' # passing the list of ordinal patterns 
-#' Pi <- ordinalPatterns(x, 3, 1)
+#' Pi <- op(x, 3, 1)
 #' pst(Pi)
 #' # a transition matrix
-#' tm <- ordinalPatternsTM(x)
+#' tm <- op_tm(x)
 #' pst(tm)
 #' # a transition graph
-#' tg <- ordinalPatternsTG(x)
+#' tg <- op_tg(x)
 #' pst(tg)
 pst <- function(x, D = 3, tau = 1) {
     # if a transition matrix is already given
@@ -47,7 +47,7 @@ pst <- function(x, D = 3, tau = 1) {
         res <- sum(E(x)$weight[which_loop(x)])
     } else {
         # computing the transition matrix and summing its diagonal
-        res <- sum(diag(ordinalPatternsTM(x, D = D, tau = tau)))
+        res <- sum(diag(op_tm(x, D = D, tau = tau)))
     }
     return(res)
 }

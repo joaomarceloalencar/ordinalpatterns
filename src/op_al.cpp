@@ -1,6 +1,6 @@
 #include <Rcpp.h>
 
-#include "ordinalPatterns.h"
+#include "op.h"
 
 using namespace Rcpp;
 
@@ -25,7 +25,7 @@ using namespace Rcpp;
 //
 // [[Rcpp::export]]
 std::map<std::string, std::map<std::string, int>> 
-ordinalPatternsTMAdjList(SEXP &x, int D=3, int tau=1, int lag=1)
+op_al(SEXP &x, int D=3, int tau=1, int lag=1)
 {
     // the transition matrix
     // NOTE: the matrix initialization was removed, and this adjustment is made in R
@@ -40,7 +40,7 @@ ordinalPatternsTMAdjList(SEXP &x, int D=3, int tau=1, int lag=1)
         // if it is given a numeric vector
         case REALSXP:
         {
-            symbols = ordinalPatterns(Rcpp::as<Rcpp::NumericVector>(x), D, tau);
+            symbols = op(Rcpp::as<Rcpp::NumericVector>(x), D, tau);
 
             break;
         }

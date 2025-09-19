@@ -17,13 +17,13 @@
 #'
 #' @examples
 #' x <- rnorm(1000)
-#' oppd <- ordinalPatternsPD(x)
-#' statisticalComplexity(oppd$probabilities)
+#' xpd <- op_pd(x)
+#' statistical_complexity(xpd$probabilities)
 #'
-statisticalComplexity <- function(probs, entropy = NULL, normalized = TRUE) {
+statistical_complexity <- function(probs, entropy = NULL, normalized = TRUE) {
     # if there is already a computed Shannon permutation entropy
     if (is.null(entropy)) {
-        entropy <- permutationEntropy(probs, normalized = normalized)
+        entropy <- permutation_entropy(probs, normalized = normalized)
     }
 
     # the length of the probabilities,
@@ -33,7 +33,7 @@ statisticalComplexity <- function(probs, entropy = NULL, normalized = TRUE) {
     P_u <- rep(1 / N, N)
 
     # the Jensen-shannon divergence
-    JS <- jsDiv(probs)
+    JS <- jsd(probs)
 
     # the statistical complexity
     aux <- (((N + 1) / N) * log(N + 1) - 2 * log(2 * N) + log(N))

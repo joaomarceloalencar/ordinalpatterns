@@ -19,11 +19,11 @@
 #' @examples
 #' x <- rnorm(1000)
 #' y <- rnorm(1000)
-#' P <- ordinalPatternsPD(x)
-#' Q <- ordinalPatternsPD(y)
-#' jsDiv(P$probabilities, Q$probabilities)
+#' P <- op_pd(x)
+#' Q <- op_pd(y)
+#' jsd(P$probabilities, Q$probabilities)
 #'
-jsDiv <- function(P, Q = NULL, wP = 0.5, wQ = 0.5) {
+jsd <- function(P, Q = NULL, wP = 0.5, wQ = 0.5) {
     # uniform distribution is assumed for Q
     if (is.null(Q)) {
         # the length is the number of probability values of the distribution
@@ -33,8 +33,8 @@ jsDiv <- function(P, Q = NULL, wP = 0.5, wQ = 0.5) {
     }
 
     # the Jensen-shannon divergence for different length time series
-    JS <- permutationEntropy(wP * P + wQ * Q) -
-        wP * permutationEntropy(P) - wQ * permutationEntropy(Q)
+    JS <- permutation_entropy(wP * P + wQ * Q) -
+        wP * permutation_entropy(P) - wQ * permutation_entropy(Q)
 
     return(JS)
 }

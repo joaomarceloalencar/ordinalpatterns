@@ -13,7 +13,7 @@
 #' @param x The time series (univariate vector) or the pre-computed symbols
 #' @param D The embedding dimension (size of sliding window)
 #' @param tau The embedding delay ('step' value)
-#' @param empty TRUE to remove the vertices with 0 degree
+#' @param empty FALSE to remove the vertices with 0 degree
 #' @param normalized Returns as percentage
 #' @param markov Normalization as a markov chain (rows sum up to 1)
 #' @param lag The lag to consider for the consecutive patterns in transition
@@ -22,18 +22,22 @@
 #'  patterns
 #'
 #' @export
-ordinalPatternsTG <- function(x, D = 3, tau = 1, empty = TRUE,
+#'
+#' @examples
+#' x <- rnorm(1000)
+#' xtg <- op_tg(x, 3, 1)
+op_tg <- function(x, D = 3, tau = 1, empty = FALSE,
                               normalized = TRUE, markov = FALSE, lag = 1)
 {
     # adjacency matrix from bandt pompe transition
-    A <- ordinalPatternsTM(x, D = D, tau = tau, normalized = normalized,
+    A <- op_tm(x, D = D, tau = tau, normalized = normalized,
         markov = markov, lag = lag)
 
     # constructing the graph
     gA <- graph_from_adjacency_matrix(A, mode = "directed", weighted = TRUE)
 
     # removing vertices without transition
-    if (empty == TRUE)
+    if (empty == FALSE)
     {
         gA <- delete_vertices(gA, which(igraph::degree(gA) == 0))
     }

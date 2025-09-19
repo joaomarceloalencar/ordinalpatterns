@@ -1,7 +1,7 @@
 #include <Rcpp.h>
 
-#include "ordinalPatterns.h"
-#include "ordinalPatternsEmpty.h"
+#include "op.h"
+#include "op_empty.h"
 
 using namespace Rcpp;
 
@@ -23,10 +23,10 @@ using namespace Rcpp;
 //' @return A map <pattern, quantity> representing the frequency of each pattern
 //
 // [[Rcpp::export]]
-std::map<std::string, int> ordinalPatternsFreq(SEXP &x, int D = 3,
+std::map<std::string, int> op_freq(SEXP &x, int D = 3,
                                                int tau = 1) 
 {
-    std::map<std::string, int> perms = ordinalPatternsEmpty(D);
+    std::map<std::string, int> perms = op_empty(D);
     StringVector symbols;
 
     // Details: 
@@ -39,7 +39,7 @@ std::map<std::string, int> ordinalPatternsFreq(SEXP &x, int D = 3,
         // if it is given a numeric vector
         case REALSXP:
         {
-            symbols = ordinalPatterns(Rcpp::as<Rcpp::NumericVector>(x), D, tau);
+            symbols = op(Rcpp::as<Rcpp::NumericVector>(x), D, tau);
 
             break;
         }

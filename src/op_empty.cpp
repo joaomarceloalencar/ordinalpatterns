@@ -14,7 +14,7 @@ using namespace std;
 //' @return A map with 0 values for each pattern
 //' 
 // [[Rcpp::export]]
-std::map<std::string, int> ordinalPatternsEmpty(int D=3)
+std::map<std::string, int> op_empty(int D=3)
 {
     std::map<std::string, int> perms;
 

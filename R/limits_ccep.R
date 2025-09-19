@@ -26,9 +26,9 @@
 #' @export
 #'
 #' @examples
-#' lim3 <- limitsCCEP(D=3)
+#' lim3 <- limits_ccep(D=3)
 #' plot(lim3[,1], lim3[,2], type="l", xlab="H", ylab="C")
-limitsCCEP <- function(D) {
+limits_ccep <- function(D) {
     # defining the limits for computing the minimun and maximum limits
     lenmin <- 5000
     lenmax <- 1000
@@ -63,8 +63,8 @@ limitsCCEP <- function(D) {
         d1 <- rbind(
             d1,
             c(
-                permutationEntropy(b2, normalized = TRUE),
-                statisticalComplexity(b2, normalized = TRUE)
+                permutation_entropy(b2, normalized = TRUE),
+                statistical_complexity(b2, normalized = TRUE)
             )
         )
     }
@@ -89,8 +89,8 @@ limitsCCEP <- function(D) {
             d2 <- rbind(
                 d2,
                 c(
-                    permutationEntropy(b2, normalized = TRUE),
-                    statisticalComplexity(b2, normalized = TRUE)
+                    permutation_entropy(b2, normalized = TRUE),
+                    statistical_complexity(b2, normalized = TRUE)
                 )
             )
         }

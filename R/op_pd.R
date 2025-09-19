@@ -11,13 +11,17 @@
 #'  probabilities (normalized by the sum).
 #'
 #' @export
-ordinalPatternsPD <- function(x, D = 3, tau = 1)
+#'
+#' @examples
+#' x <- rnorm(1000)
+#' xpd <- op_pd(x, 3, 1)
+op_pd <- function(x, D = 3, tau = 1)
 {
     # NOTE: the verification of the type of 'x' is made in the C++ version
-    # of ordinalPatternsFreq function
+    # of op_freq function
 
     # counting the patterns in Rcpp
-    perms <- ordinalPatternsFreq(x, D, tau)
+    perms <- op_freq(x, D, tau)
 
     # the names for the permutations
     perms_n <- names(perms)

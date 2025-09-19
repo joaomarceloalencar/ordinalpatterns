@@ -19,13 +19,13 @@
 #' @return A D! x D! matrix corresponding to the transition matrix of the patterns
 #'
 #' @export
-ordinalPatternsTM <- function(x, D = 3, tau = 1,
+op_tm <- function(x, D = 3, tau = 1,
                               normalized = TRUE, markov = FALSE, lag = 1) {
     # the number of permutations
     dfact <- factorial(D)
 
     # to get the index of the permutation pi
-    perms_n <- names(ordinalPatternsEmpty(D))
+    perms_n <- names(op_empty(D))
 
     # the adjacency matrix
     M <- matrix(0, ncol = dfact, nrow = dfact)
@@ -39,8 +39,8 @@ ordinalPatternsTM <- function(x, D = 3, tau = 1,
     # NOTE: the verification of the type of 'x' is made in the C++ version
     # of ordinalPatternsFreq function
 
-    # counting transitions in Rcpp
-    L <- ordinalPatternsTMAdjList(x, D, tau, lag)
+    # counting transitions in Rcpp, via an adjacency list
+    L <- op_al(x, D, tau, lag)
 
     # filling the matrix with the counting of patterns
     for (pattern in names(L)) {

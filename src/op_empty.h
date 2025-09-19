@@ -4,4 +4,4 @@
 using namespace Rcpp;
 using namespace std;
 
-std::map<std::string, int> ordinalPatternsEmpty(int D=3);
+std::map<std::string, int> op_empty(int D=3);

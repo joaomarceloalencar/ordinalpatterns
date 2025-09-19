@@ -10,9 +10,60 @@ Rcpp::Rostream<true>&  Rcpp::Rcout = Rcpp::Rcpp_cout_get();
 Rcpp::Rostream<false>& Rcpp::Rcerr = Rcpp::Rcpp_cerr_get();
 #endif
 
+// op
+StringVector op(NumericVector x, int D, int tau);
+RcppExport SEXP _ordinalpatterns_op(SEXP xSEXP, SEXP DSEXP, SEXP tauSEXP) {
+BEGIN_RCPP
+    Rcpp::RObject rcpp_result_gen;
+    Rcpp::RNGScope rcpp_rngScope_gen;
+    Rcpp::traits::input_parameter< NumericVector >::type x(xSEXP);
+    Rcpp::traits::input_parameter< int >::type D(DSEXP);
+    Rcpp::traits::input_parameter< int >::type tau(tauSEXP);
+    rcpp_result_gen = Rcpp::wrap(op(x, D, tau));
+    return rcpp_result_gen;
+END_RCPP
+}
+// op_al
+std::map<std::string, std::map<std::string, int>> op_al(SEXP& x, int D, int tau, int lag);
+RcppExport SEXP _ordinalpatterns_op_al(SEXP xSEXP, SEXP DSEXP, SEXP tauSEXP, SEXP lagSEXP) {
+BEGIN_RCPP
+    Rcpp::RObject rcpp_result_gen;
+    Rcpp::RNGScope rcpp_rngScope_gen;
+    Rcpp::traits::input_parameter< SEXP& >::type x(xSEXP);
+    Rcpp::traits::input_parameter< int >::type D(DSEXP);
+    Rcpp::traits::input_parameter< int >::type tau(tauSEXP);
+    Rcpp::traits::input_parameter< int >::type lag(lagSEXP);
+    rcpp_result_gen = Rcpp::wrap(op_al(x, D, tau, lag));
+    return rcpp_result_gen;
+END_RCPP
+}
+// op_empty
+std::map<std::string, int> op_empty(int D);
+RcppExport SEXP _ordinalpatterns_op_empty(SEXP DSEXP) {
+BEGIN_RCPP
+    Rcpp::RObject rcpp_result_gen;
+    Rcpp::RNGScope rcpp_rngScope_gen;
+    Rcpp::traits::input_parameter< int >::type D(DSEXP);
+    rcpp_result_gen = Rcpp::wrap(op_empty(D));
+    return rcpp_result_gen;
+END_RCPP
+}
+// op_freq
+std::map<std::string, int> op_freq(SEXP& x, int D, int tau);
+RcppExport SEXP _ordinalpatterns_op_freq(SEXP xSEXP, SEXP DSEXP, SEXP tauSEXP) {
+BEGIN_RCPP
+    Rcpp::RObject rcpp_result_gen;
+    Rcpp::RNGScope rcpp_rngScope_gen;
+    Rcpp::traits::input_parameter< SEXP& >::type x(xSEXP);
+    Rcpp::traits::input_parameter< int >::type D(DSEXP);
+    Rcpp::traits::input_parameter< int >::type tau(tauSEXP);
+    rcpp_result_gen = Rcpp::wrap(op_freq(x, D, tau));
+    return rcpp_result_gen;
+END_RCPP
+}
 // orderp
 NumericVector orderp(NumericVector x);
-RcppExport SEXP _ordinalPatterns_orderp(SEXP xSEXP) {
+RcppExport SEXP _ordinalpatterns_orderp(SEXP xSEXP) {
 BEGIN_RCPP
     Rcpp::RObject rcpp_result_gen;
     Rcpp::RNGScope rcpp_rngScope_gen;
@@ -21,60 +72,9 @@ BEGIN_RCPP
     return rcpp_result_gen;
 END_RCPP
 }
-// ordinalPatterns
-StringVector ordinalPatterns(NumericVector x, int D, int tau);
-RcppExport SEXP _ordinalPatterns_ordinalPatterns(SEXP xSEXP, SEXP DSEXP, SEXP tauSEXP) {
-BEGIN_RCPP
-    Rcpp::RObject rcpp_result_gen;
-    Rcpp::RNGScope rcpp_rngScope_gen;
-    Rcpp::traits::input_parameter< NumericVector >::type x(xSEXP);
-    Rcpp::traits::input_parameter< int >::type D(DSEXP);
-    Rcpp::traits::input_parameter< int >::type tau(tauSEXP);
-    rcpp_result_gen = Rcpp::wrap(ordinalPatterns(x, D, tau));
-    return rcpp_result_gen;
-END_RCPP
-}
-// ordinalPatternsEmpty
-std::map<std::string, int> ordinalPatternsEmpty(int D);
-RcppExport SEXP _ordinalPatterns_ordinalPatternsEmpty(SEXP DSEXP) {
-BEGIN_RCPP
-    Rcpp::RObject rcpp_result_gen;
-    Rcpp::RNGScope rcpp_rngScope_gen;
-    Rcpp::traits::input_parameter< int >::type D(DSEXP);
-    rcpp_result_gen = Rcpp::wrap(ordinalPatternsEmpty(D));
-    return rcpp_result_gen;
-END_RCPP
-}
-// ordinalPatternsFreq
-std::map<std::string, int> ordinalPatternsFreq(SEXP& x, int D, int tau);
-RcppExport SEXP _ordinalPatterns_ordinalPatternsFreq(SEXP xSEXP, SEXP DSEXP, SEXP tauSEXP) {
-BEGIN_RCPP
-    Rcpp::RObject rcpp_result_gen;
-    Rcpp::RNGScope rcpp_rngScope_gen;
-    Rcpp::traits::input_parameter< SEXP& >::type x(xSEXP);
-    Rcpp::traits::input_parameter< int >::type D(DSEXP);
-    Rcpp::traits::input_parameter< int >::type tau(tauSEXP);
-    rcpp_result_gen = Rcpp::wrap(ordinalPatternsFreq(x, D, tau));
-    return rcpp_result_gen;
-END_RCPP
-}
-// ordinalPatternsTMAdjList
-std::map<std::string, std::map<std::string, int>> ordinalPatternsTMAdjList(SEXP& x, int D, int tau, int lag);
-RcppExport SEXP _ordinalPatterns_ordinalPatternsTMAdjList(SEXP xSEXP, SEXP DSEXP, SEXP tauSEXP, SEXP lagSEXP) {
-BEGIN_RCPP
-    Rcpp::RObject rcpp_result_gen;
-    Rcpp::RNGScope rcpp_rngScope_gen;
-    Rcpp::traits::input_parameter< SEXP& >::type x(xSEXP);
-    Rcpp::traits::input_parameter< int >::type D(DSEXP);
-    Rcpp::traits::input_parameter< int >::type tau(tauSEXP);
-    Rcpp::traits::input_parameter< int >::type lag(lagSEXP);
-    rcpp_result_gen = Rcpp::wrap(ordinalPatternsTMAdjList(x, D, tau, lag));
-    return rcpp_result_gen;
-END_RCPP
-}
 // pattern
 String pattern(NumericVector w);
-RcppExport SEXP _ordinalPatterns_pattern(SEXP wSEXP) {
+RcppExport SEXP _ordinalpatterns_pattern(SEXP wSEXP) {
 BEGIN_RCPP
     Rcpp::RObject rcpp_result_gen;
     Rcpp::RNGScope rcpp_rngScope_gen;
@@ -85,16 +85,16 @@ END_RCPP
 }
 
 static const R_CallMethodDef CallEntries[] = {
-    {"_ordinalPatterns_orderp", (DL_FUNC) &_ordinalPatterns_orderp, 1},
-    {"_ordinalPatterns_ordinalPatterns", (DL_FUNC) &_ordinalPatterns_ordinalPatterns, 3},
-    {"_ordinalPatterns_ordinalPatternsEmpty", (DL_FUNC) &_ordinalPatterns_ordinalPatternsEmpty, 1},
-    {"_ordinalPatterns_ordinalPatternsFreq", (DL_FUNC) &_ordinalPatterns_ordinalPatternsFreq, 3},
-    {"_ordinalPatterns_ordinalPatternsTMAdjList", (DL_FUNC) &_ordinalPatterns_ordinalPatternsTMAdjList, 4},
-    {"_ordinalPatterns_pattern", (DL_FUNC) &_ordinalPatterns_pattern, 1},
+    {"_ordinalpatterns_op", (DL_FUNC) &_ordinalpatterns_op, 3},
+    {"_ordinalpatterns_op_al", (DL_FUNC) &_ordinalpatterns_op_al, 4},
+    {"_ordinalpatterns_op_empty", (DL_FUNC) &_ordinalpatterns_op_empty, 1},
+    {"_ordinalpatterns_op_freq", (DL_FUNC) &_ordinalpatterns_op_freq, 3},
+    {"_ordinalpatterns_orderp", (DL_FUNC) &_ordinalpatterns_orderp, 1},
+    {"_ordinalpatterns_pattern", (DL_FUNC) &_ordinalpatterns_pattern, 1},
     {NULL, NULL, 0}
 };
 
-RcppExport void R_init_ordinalPatterns(DllInfo *dll) {
+RcppExport void R_init_ordinalpatterns(DllInfo *dll) {
     R_registerRoutines(dll, NULL, CallEntries, NULL, NULL);
     R_useDynamicSymbols(dll, FALSE);
 }

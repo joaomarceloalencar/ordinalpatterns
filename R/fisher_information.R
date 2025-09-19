@@ -3,7 +3,7 @@
 #' This function computes the Fisher Information of a given probability
 #' distribution. The Fisher information is a measure able to capture the
 #' concentration of a given distribution, that have a locality property
-#' by considering the differences among consecutive probabilities within the 
+#' by considering the differences among consecutive probabilities within the
 #' distribution.
 #'
 #' @param probs Vector of probabilities from the Ordinal Patterns Probability
@@ -15,9 +15,9 @@
 #'
 #' @examples
 #' x <- rnorm(1000)
-#' oppd <- ordinalPatternsPD(x)
-#' fisherInformation(oppd$probabilities)
-fisherInformation <- function(probs) {
+#' xpd <- op_pd(x)
+#' fisher_information(xpd$probabilities)
+fisher_information <- function(probs) {
     # the number of probabilities
     N <- length(probs)
 

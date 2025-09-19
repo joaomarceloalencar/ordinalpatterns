@@ -37,12 +37,12 @@ creates the transition matrix of the consecutive patterns.
 x <- rnorm(1000)
 pst(x)
 # passing the list of ordinal patterns 
-Pi <- ordinalPatterns(x, 3, 1)
+Pi <- op(x, 3, 1)
 pst(Pi)
 # a transition matrix
-tm <- ordinalPatternsTM(x)
+tm <- op_tm(x)
 pst(tm)
 # a transition graph
-tg <- ordinalPatternsTG(x)
+tg <- op_tg(x)
 pst(tg)
 }

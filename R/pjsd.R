@@ -21,13 +21,13 @@
 #' @examples
 #' x <- rnorm(1000)
 #' y <- rnorm(1000)
-#' P <- ordinalPatternsPD(x)
-#' Q <- ordinalPatternsPD(y)
+#' P <- op_pd(x)
+#' Q <- op_pd(y)
 #' pjsd(P$probabilities, Q$probabilities)
 #'
 pjsd <- function(P, Q = NULL, wP = 0.5, wQ = 0.5) {
     # the Jensen-shannon divergence for different length time series
-    JS <- jsDiv(P, Q, wP, wQ)
+    JS <- jsd(P, Q, wP, wQ)
 
     return(sqrt(JS))
 }

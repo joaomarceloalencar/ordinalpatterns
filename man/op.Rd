@@ -1,5 +1,5 @@
-\name{ordinalPatterns}
-\alias{ordinalPatterns}
+\name{op}
+\alias{op}
 \docType{package}
 \title{
     Compute the Bandt and Pompe's Ordinal Patterns Transformation
@@ -13,7 +13,7 @@
     representing the patterns.
 }
 \usage{
-ordinalPatterns(x, D=3, tau=1)
+op(x, D=3, tau=1)
 }
 \arguments{
     \item{x}{The time series (univariate vector)}
@@ -26,5 +26,5 @@ ordinalPatterns(x, D=3, tau=1)
 \author{Joao Borges <joao.borges@ufrn.br> [aut, cre]}
 \examples{
 x = rnorm(1000)
-ordinalPatterns(x, 3, 1)
+op(x, 3, 1)
 }

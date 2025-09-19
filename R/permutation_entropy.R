@@ -17,9 +17,9 @@
 #'
 #' @examples
 #' x <- rnorm(1000)
-#' oppd <- ordinalPatternsPD(x)
-#' permutationEntropy(oppd$probabilities)
-permutationEntropy <- function(probs, normalized = FALSE) {
+#' xpd <- op_pd(x)
+#' permutation_entropy(xpd$probabilities)
+permutation_entropy <- function(probs, normalized = FALSE) {
     # consider only the non-zero values
     p <- which(probs > 1e-30)
 

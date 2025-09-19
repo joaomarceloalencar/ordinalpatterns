@@ -20,10 +20,10 @@
 #'
 #' @examples
 #' # a valid requirement
-#' checkOPParameters(n = 10, D = 3, tau = 1, num = 8)
+#' check_parameters(n = 10, D = 3, tau = 1, num = 8)
 #' # an invalid requirement
-#' checkOPParameters(n = 10, D = 3, tau = 1, num = 10)
-checkOPParameters <- function(n, D, tau, num = 1) {
+#' check_parameters(n = 10, D = 3, tau = 1, num = 10)
+check_parameters <- function(n, D, tau, num = 1) {
     if ((n - (D - 1) * tau) >= num) {
         return(TRUE)
     }

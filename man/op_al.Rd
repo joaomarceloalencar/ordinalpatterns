@@ -1,5 +1,5 @@
-\name{ordinalPatternsTMAdjList}
-\alias{ordinalPatternsTMAdjList}
+\name{op_al}
+\alias{op_al}
 \docType{package}
 \title{
     Ordinal Patterns Transition Matrix (adjacency list)
@@ -15,7 +15,7 @@
     counts the frequency of the consecutive patterns.
 }
 \usage{
-ordinalPatternsTMAdjList(x, D=3, tau=1, lag=1)
+op_al(x, D=3, tau=1, lag=1)
 }
 \arguments{
     \item{x}{The time series (univariate vector) as numeric values or the
@@ -32,9 +32,9 @@ ordinalPatternsTMAdjList(x, D=3, tau=1, lag=1)
 \examples{
 # the first case, the function receives a time series to compute
 x = rnorm(1000)
-ordinalPatternsTMAdjList(x, 3, 1, 1)
+op_al(x, 3, 1, 1)
 # in the second case, the function receives the already computed list of
 # symbols/patterns
-Pi = ordinalPatterns(x, 3, 1)
-ordinalPatternsTMAdjList(Pi, 3, 1, 1)
+Pi = op(x, 3, 1)
+op_al(Pi, 3, 1, 1)
 }

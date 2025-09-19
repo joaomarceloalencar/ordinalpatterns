@@ -17,7 +17,7 @@ using namespace Rcpp;
 //' return: The list of symbols from the transformed dataset.
 //
 // [[Rcpp::export]]
-StringVector ordinalPatterns(NumericVector x, int D=3, int tau=1)
+StringVector op(NumericVector x, int D=3, int tau=1)
 {
     // aux
     int i, j, s;

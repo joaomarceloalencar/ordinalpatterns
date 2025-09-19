@@ -1,5 +1,5 @@
-\name{ordinalPatternsFreq}
-\alias{ordinalPatternsFreq}
+\name{op_freq}
+\alias{op_freq}
 \docType{package}
 \title{
     Computes the frequency of the ordinal patterns from a given times series
@@ -15,7 +15,7 @@
     frequency of the patterns.
 }
 \usage{
-ordinalPatternsFreq(x, D=3, tau=1)
+op_freq(x, D=3, tau=1)
 }
 \arguments{
     \item{x}{The time series (univariate vector) as numeric values, or the
@@ -31,9 +31,9 @@ ordinalPatternsFreq(x, D=3, tau=1)
 \examples{
 # the first case, the function receives a time series to compute
 x = rnorm(1000)
-ordinalPatternsFreq(x, 3, 1)
+op_freq(x, 3, 1)
 # in the second case, the function receives the already computed list of
 # symbols/patterns
-Pi = ordinalPatterns(x, 3, 1)
-ordinalPatternsFreq(Pi, 3, 1)
+Pi = op(x, 3, 1)
+op_freq(Pi, 3, 1)
 }
