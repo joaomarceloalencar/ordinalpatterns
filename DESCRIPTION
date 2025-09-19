@@ -30,3 +30,6 @@ Imports:
     Rcpp (>= 1.0.14)
 LinkingTo: 
     Rcpp
+Depends: 
+    R (>= 3.5)
+LazyData: true

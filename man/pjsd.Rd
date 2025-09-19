@@ -32,7 +32,7 @@ such that wP + wQ = 1.
 x <- rnorm(1000)
 y <- rnorm(1000)
 P <- ordinalPatternsPD(x)
-Q <- ordinalPatternsPD(x)
+Q <- ordinalPatternsPD(y)
 pjsd(P$probabilities, Q$probabilities)
 
 }
