@@ -16,4 +16,24 @@ Patterns Transition Graph, detailed in Borges et al. (2019,
 measures from these transformations and for their visualization are also
 proposed.
 
+## Installation
 
+``` r
+devtools::install_github("labepi/ordinalpatterns")
+```
+
+## How to use
+
+``` r
+# generating a synthetic time series
+x <- rnorm(1000)
+
+# computing the Ordinal Patterns Probability Distribution
+xpd <- op_pd(x, D = 3, tau = 1)
+
+# computing information theoretic metrics
+# Shannon's permutation entropy
+permutation_entropy(xpd$probabilities)
+statistical_complexity(xpd$probabilities)
+fisher_information(xpd$probabilities)
+```
