@@ -21,7 +21,7 @@ Description: Provides functions for the Ordinal Patterns Transformations, a
  Graph, detailed in Borges et al. (2019, <doi:10.1016/j.amc.2019.06.068>).
  Functions for extracting information theory measures from these
  transformations and for their visualization are also proposed.
-License: GPL (>= 2)
+License: MIT + file LICENSE
 Encoding: UTF-8
 Roxygen: list(markdown = TRUE)
 RoxygenNote: 7.3.2

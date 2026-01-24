@@ -4,7 +4,15 @@
 \alias{op_tm}
 \title{The Ordinal Patterns Transition Matrix (adjacency matrix)}
 \usage{
-op_tm(x, D = 3, tau = 1, normalized = TRUE, markov = FALSE, lag = 1)
+op_tm(
+  x,
+  D = 3,
+  tau = 1,
+  normalized = TRUE,
+  markov = FALSE,
+  lag = 1,
+  threads = 1
+)
 }
 \arguments{
 \item{x}{The time series (univariate vector) or the pre-computed symbols}
@@ -18,6 +26,8 @@ op_tm(x, D = 3, tau = 1, normalized = TRUE, markov = FALSE, lag = 1)
 \item{markov}{Normalization as a markov chain (rows sum up to 1)}
 
 \item{lag}{The lag to consider for the consecutive patterns in transition}
+
+\item{threads}{The number of threads used to parallelize with OpenMP}
 }
 \value{
 A D! x D! matrix corresponding to the transition matrix of the patterns

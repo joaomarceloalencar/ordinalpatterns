@@ -19,12 +19,12 @@ using namespace Rcpp;
 //' @param x The time series (univariate vector)
 //' @param D The embedding dimension (size of sliding window)
 //' @param tau The embedding delay ('step' value)
+//' @param threads The number of threads used to parallelize with OpenMP
 //'
 //' @return A map <pattern, quantity> representing the frequency of each pattern
 //
 // [[Rcpp::export]]
-std::map<std::string, int> op_freq(SEXP &x, int D = 3,
-                                               int tau = 1) 
+std::map<std::string, int> op_freq(SEXP &x, int D = 3, int tau = 1, int threads=1) 
 {
     std::map<std::string, int> perms = op_empty(D);
     StringVector symbols;
@@ -39,7 +39,7 @@ std::map<std::string, int> op_freq(SEXP &x, int D = 3,
         // if it is given a numeric vector
         case REALSXP:
         {
-            symbols = op(Rcpp::as<Rcpp::NumericVector>(x), D, tau);
+            symbols = op(Rcpp::as<Rcpp::NumericVector>(x), D, tau, threads);
 
             break;
         }

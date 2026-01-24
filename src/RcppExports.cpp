@@ -11,21 +11,22 @@ Rcpp::Rostream<false>& Rcpp::Rcerr = Rcpp::Rcpp_cerr_get();
 #endif
 
 // op
-StringVector op(NumericVector x, int D, int tau);
-RcppExport SEXP _ordinalpatterns_op(SEXP xSEXP, SEXP DSEXP, SEXP tauSEXP) {
+StringVector op(NumericVector x, int D, int tau, int threads);
+RcppExport SEXP _ordinalpatterns_op(SEXP xSEXP, SEXP DSEXP, SEXP tauSEXP, SEXP threadsSEXP) {
 BEGIN_RCPP
     Rcpp::RObject rcpp_result_gen;
     Rcpp::RNGScope rcpp_rngScope_gen;
     Rcpp::traits::input_parameter< NumericVector >::type x(xSEXP);
     Rcpp::traits::input_parameter< int >::type D(DSEXP);
     Rcpp::traits::input_parameter< int >::type tau(tauSEXP);
-    rcpp_result_gen = Rcpp::wrap(op(x, D, tau));
+    Rcpp::traits::input_parameter< int >::type threads(threadsSEXP);
+    rcpp_result_gen = Rcpp::wrap(op(x, D, tau, threads));
     return rcpp_result_gen;
 END_RCPP
 }
 // op_al
-std::map<std::string, std::map<std::string, int>> op_al(SEXP& x, int D, int tau, int lag);
-RcppExport SEXP _ordinalpatterns_op_al(SEXP xSEXP, SEXP DSEXP, SEXP tauSEXP, SEXP lagSEXP) {
+std::map<std::string, std::map<std::string, int>> op_al(SEXP& x, int D, int tau, int lag, int threads);
+RcppExport SEXP _ordinalpatterns_op_al(SEXP xSEXP, SEXP DSEXP, SEXP tauSEXP, SEXP lagSEXP, SEXP threadsSEXP) {
 BEGIN_RCPP
     Rcpp::RObject rcpp_result_gen;
     Rcpp::RNGScope rcpp_rngScope_gen;
@@ -33,7 +34,8 @@ BEGIN_RCPP
     Rcpp::traits::input_parameter< int >::type D(DSEXP);
     Rcpp::traits::input_parameter< int >::type tau(tauSEXP);
     Rcpp::traits::input_parameter< int >::type lag(lagSEXP);
-    rcpp_result_gen = Rcpp::wrap(op_al(x, D, tau, lag));
+    Rcpp::traits::input_parameter< int >::type threads(threadsSEXP);
+    rcpp_result_gen = Rcpp::wrap(op_al(x, D, tau, lag, threads));
     return rcpp_result_gen;
 END_RCPP
 }
@@ -49,15 +51,16 @@ BEGIN_RCPP
 END_RCPP
 }
 // op_freq
-std::map<std::string, int> op_freq(SEXP& x, int D, int tau);
-RcppExport SEXP _ordinalpatterns_op_freq(SEXP xSEXP, SEXP DSEXP, SEXP tauSEXP) {
+std::map<std::string, int> op_freq(SEXP& x, int D, int tau, int threads);
+RcppExport SEXP _ordinalpatterns_op_freq(SEXP xSEXP, SEXP DSEXP, SEXP tauSEXP, SEXP threadsSEXP) {
 BEGIN_RCPP
     Rcpp::RObject rcpp_result_gen;
     Rcpp::RNGScope rcpp_rngScope_gen;
     Rcpp::traits::input_parameter< SEXP& >::type x(xSEXP);
     Rcpp::traits::input_parameter< int >::type D(DSEXP);
     Rcpp::traits::input_parameter< int >::type tau(tauSEXP);
-    rcpp_result_gen = Rcpp::wrap(op_freq(x, D, tau));
+    Rcpp::traits::input_parameter< int >::type threads(threadsSEXP);
+    rcpp_result_gen = Rcpp::wrap(op_freq(x, D, tau, threads));
     return rcpp_result_gen;
 END_RCPP
 }
@@ -85,10 +88,10 @@ END_RCPP
 }
 
 static const R_CallMethodDef CallEntries[] = {
-    {"_ordinalpatterns_op", (DL_FUNC) &_ordinalpatterns_op, 3},
-    {"_ordinalpatterns_op_al", (DL_FUNC) &_ordinalpatterns_op_al, 4},
+    {"_ordinalpatterns_op", (DL_FUNC) &_ordinalpatterns_op, 4},
+    {"_ordinalpatterns_op_al", (DL_FUNC) &_ordinalpatterns_op_al, 5},
     {"_ordinalpatterns_op_empty", (DL_FUNC) &_ordinalpatterns_op_empty, 1},
-    {"_ordinalpatterns_op_freq", (DL_FUNC) &_ordinalpatterns_op_freq, 3},
+    {"_ordinalpatterns_op_freq", (DL_FUNC) &_ordinalpatterns_op_freq, 4},
     {"_ordinalpatterns_orderp", (DL_FUNC) &_ordinalpatterns_orderp, 1},
     {"_ordinalpatterns_pattern", (DL_FUNC) &_ordinalpatterns_pattern, 1},
     {NULL, NULL, 0}

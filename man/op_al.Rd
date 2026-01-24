@@ -15,7 +15,7 @@
     counts the frequency of the consecutive patterns.
 }
 \usage{
-op_al(x, D=3, tau=1, lag=1)
+op_al(x, D=3, tau=1, lag=1, threads=1)
 }
 \arguments{
     \item{x}{The time series (univariate vector) as numeric values or the
@@ -23,6 +23,7 @@ op_al(x, D=3, tau=1, lag=1)
     \item{D}{The embedding dimension (size of sliding window)}
     \item{tau}{The embedding delay ('step' value)}
     \item{lag}{The lag/hop to consider for the consecutive patterns in transition}
+    \item{threads}{The number of threads used to parallelize with OpenMP}
 }
 \value{
     Returns a map consisting of an adjacency list of the number of counted 

@@ -10,12 +10,13 @@
 #' @param x The time series (univariate vector)
 #' @param D The embedding dimension (size of sliding window)
 #' @param tau The embedding delay ('step' value)
+#' @param threads The number of threads used to parallelize with OpenMP
 #'
-#' return: The list of symbols from the transformed dataset.
+#' @return The list of symbols from the transformed dataset.
 NULL
 
-op <- function(x, D = 3L, tau = 1L) {
-    .Call(`_ordinalpatterns_op`, x, D, tau)
+op <- function(x, D = 3L, tau = 1L, threads = 1L) {
+    .Call(`_ordinalpatterns_op`, x, D, tau, threads)
 }
 
 #' Ordinal Patterns Transition Matrix (adjacency list)
@@ -33,13 +34,14 @@ op <- function(x, D = 3L, tau = 1L) {
 #' @param D The embedding dimension (size of sliding window)
 #' @param tau The embedding delay ('step' value)
 #' @param lag The lag/hop to consider for the consecutive patterns in transition
+#' @param threads The number of threads used to parallelize with OpenMP
 #'
 #' Returns a map consisting of an adjacency list of the number of counted 
 #' transitions from one pattern to other patterns present in the ordinal patterns.
 NULL
 
-op_al <- function(x, D = 3L, tau = 1L, lag = 1L) {
-    .Call(`_ordinalpatterns_op_al`, x, D, tau, lag)
+op_al <- function(x, D = 3L, tau = 1L, lag = 1L, threads = 1L) {
+    .Call(`_ordinalpatterns_op_al`, x, D, tau, lag, threads)
 }
 
 #' Creates an empty map of patterns
@@ -70,12 +72,13 @@ op_empty <- function(D = 3L) {
 #' @param x The time series (univariate vector)
 #' @param D The embedding dimension (size of sliding window)
 #' @param tau The embedding delay ('step' value)
+#' @param threads The number of threads used to parallelize with OpenMP
 #'
 #' @return A map <pattern, quantity> representing the frequency of each pattern
 NULL
 
-op_freq <- function(x, D = 3L, tau = 1L) {
-    .Call(`_ordinalpatterns_op_freq`, x, D, tau)
+op_freq <- function(x, D = 3L, tau = 1L, threads = 1L) {
+    .Call(`_ordinalpatterns_op_freq`, x, D, tau, threads)
 }
 
 #' Ordering Permutation

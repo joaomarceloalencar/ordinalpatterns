@@ -13,12 +13,13 @@
     representing the patterns.
 }
 \usage{
-op(x, D=3, tau=1)
+op(x, D=3, tau=1, threads=1)
 }
 \arguments{
     \item{x}{The time series (univariate vector)}
     \item{D}{The embedding dimension (size of sliding window)}
     \item{tau}{The embedding delay ('step' value)}
+    \item{threads}{The number of threads used to parallelize with OpenMP}
 }
 \value{
     Returns the list of symbols from the transformed dataset.

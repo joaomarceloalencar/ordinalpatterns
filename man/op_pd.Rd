@@ -4,7 +4,7 @@
 \alias{op_pd}
 \title{Ordinal Patterns Probability Distribution}
 \usage{
-op_pd(x, D = 3, tau = 1)
+op_pd(x, D = 3, tau = 1, threads = 1)
 }
 \arguments{
 \item{x}{The time series (univariate vector) or the pre-computed symbols}
@@ -12,6 +12,8 @@ op_pd(x, D = 3, tau = 1)
 \item{D}{The embedding dimension (size of sliding window)}
 
 \item{tau}{The embedding delay ('step' value)}
+
+\item{threads}{The number of threads used to parallelize with OpenMP}
 }
 \value{
 A data frame containing: the D! patterns, their frequency, and their
