@@ -20,15 +20,8 @@ void par_op_limits(int rank, int threads, int N, int D, int tau, int *start, int
     // the start of the split 
     *start = rank * (N/threads);
 
-    // the end of the split (cannot be larger than the time series length)
-    //*end = min( (rank+1) * (N/threads) - 1 + (D-1) * tau, N - 1 );
-    
+    // the end of the split
     *end = min( (rank+1) * (N/threads) + (D-1) * tau, N );
-
-    // *end = min( (rank+1) * (N/threads) - (D - 1) + (D-1) * tau, N - (D - 1) * tau );
-
-    // Rprintf("[tid: %d] 1: %d - 2: %d \n",
-    //         rank, (rank+1) * (N/threads) - (D - 1) + (D-1) * tau, N - (D - 1) * tau);
 
     // testing if this is the last split
     // NOTE: this is necessary for the cases where splits does not fit the
@@ -36,11 +29,5 @@ void par_op_limits(int rank, int threads, int N, int D, int tau, int *start, int
     if ((rank + 1) == threads)
     {
         *end = max( *end, N );
-        // *end = max( *end, N - 1 );
-        // *end = max( *end, N - (D-1) * tau );
     }
-
-    // printf("[ IN ] Rank %d : start %d | end %d | len %d\n",rank, start, end, end - start + 1);
-    
-    // return *end - (*start + 1);
 }

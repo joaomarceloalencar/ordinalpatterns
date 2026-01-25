@@ -8,74 +8,6 @@
 using namespace Rcpp;
 using namespace std;
 
-// // NumericVector orderp_c(const NumericVector x)
-// vector<double> orderp_c(vector<double> x)
-// {
-//     // the initial vector size
-//     int n = x.size();
-//
-//     // auxiliar counters
-//     int i,j;
-//     
-//     // the minimun index
-//     int mi;
-//     
-//     // an array to control the already checked values
-//     bool checked[n] = {false};
-//
-//     // the return order
-//     // NumericVector out(n);
-//     vector<double> out(n);
-//
-//     // NOTE: this is a naive try
-//
-//     for(i = 0; i < n; ++i) 
-//     {
-//         // set mi as the first checked false
-//         for(j = 0; j < n; j++)
-//         {
-//             if (checked[j] == false)
-//             {
-//                 mi = j;
-//                 break;
-//             }
-//         }
-//
-//         for(j = 0; j < n; j++)
-//         {
-//             if (x[j] < x[mi] && checked[j] == false)
-//             {
-//                 mi = j;
-//             }
-//         }
-//
-//         //Rprintf("mi:%d and val:%f\n", mi+1, x[mi]);
-//         
-//         // setting the value as checked and its position
-//         checked[mi] = true;
-//         out[i] = mi+1;
-//     }
-//
-//     return out;
-// }
-//
-// String pattern_c(const NumericVector w)
-// String pattern_c(vector<double> w)
-// {
-//     // get the order of w
-//     // NumericVector ord = orderp_c(w);
-//     vector<double> ord = orderp_c(w);
-//
-//     // converting to a string
-//     String res = "";
-//     for(int i = 0; i < w.size(); i++)
-//     {
-//         res += std::to_string((int)ord[i]);
-//     }
-//     
-//     return res;
-// }
-
 //' Compute the Bandt and Pompe's Ordinal Patterns Transformation
 //'
 //' This function performs the transformation of a given time series 'x' of size
@@ -110,15 +42,11 @@ StringVector op(NumericVector x, int D=3, int tau=1, int threads=1)
     // the auxiliar variable used when computing the sequences 'w'
     int s;
             
-    // start = 0;
-    // end = n - (D - 1) * tau;
-    // Rprintf("[>] start: %d - end: %d\n", start, end);
-
-    // NOTE: this is a version using OpenMP for parallelize the OP computation
+    // NOTE: this is a version using OpenMP to parallelize the OP computation
     //
     // NOTE: in this version, it was necessary to use the thread-safe versions
     // of functions 'pattern' and 'orderp', which are 'pattern_c' and
-    // 'orderp_c', respectively. These versions only uses C++ nativa data
+    // 'orderp_c', respectively. These versions only uses C++ native data
     // types, removing the Rcpp data types. This was necessary to solve the
     // problem of 'stack imbalance', when R's garbage collector free the
     // memory used by its native data types in threads, generating
@@ -128,6 +56,7 @@ StringVector op(NumericVector x, int D=3, int tau=1, int threads=1)
     // defining the number of threads
     omp_set_num_threads(threads);
 
+    // OpenMP parallel section
     #pragma omp parallel shared(symbols) private(start, end, s)
     {
         // TODO: ver se cria uma funcao para obter informacoes sobre a
@@ -144,7 +73,7 @@ StringVector op(NumericVector x, int D=3, int tau=1, int threads=1)
         int i, j;
     
         // the sliding window
-        vector<double> w(D); // TODO: deve iniciar fora e colocar private?
+        vector<double> w(D);
 
         // the current thread rank
         int tid = omp_get_thread_num();
@@ -158,7 +87,6 @@ StringVector op(NumericVector x, int D=3, int tau=1, int threads=1)
         // int num = omp_get_num_threads();
         // Rprintf("tid: %d - num: %d - N: %d - D: %d - tau: %d - start: %d - end: %d\n", 
         //         tid, num, n, D, tau, start, end);
-
 
         // TODO: ajustar as documentacoes contendo a informacao de threads
         
@@ -182,7 +110,6 @@ StringVector op(NumericVector x, int D=3, int tau=1, int threads=1)
             // usage close to limit', due to the constant calls of stacking functions,
             // such as "op -> pattern -> orderp", using Rcpp native data types.
 
-
             //Rprintf("[%d] %d %f,%f,%f\n",tid,s,w[0],w[1],w[2]);
 
             // copying the pattern to the symbol list
@@ -190,7 +117,7 @@ StringVector op(NumericVector x, int D=3, int tau=1, int threads=1)
             // NOTE: using the thread-safe version of 'pattern' function
         }
 
-        // NOTE: maybe this is not necessary, bu include to be safe with
+        // NOTE: maybe this is not necessary, but it's included to be safe with
         // threads syncronization
         #pragma omp barrier
     }

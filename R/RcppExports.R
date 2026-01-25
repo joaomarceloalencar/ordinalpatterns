@@ -97,6 +97,12 @@ orderp <- function(x) {
     .Call(`_ordinalpatterns_orderp`, x)
 }
 
+#' Provides basic informations for OpenMP parallel execution
+#'
+par_info <- function() {
+    invisible(.Call(`_ordinalpatterns_par_info`))
+}
+
 #' Compute a single ordinal pattern from a given sliding window
 #'
 #' @param w The sliding window to be permuted

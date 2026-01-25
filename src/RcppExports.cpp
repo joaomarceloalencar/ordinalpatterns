@@ -75,6 +75,15 @@ BEGIN_RCPP
     return rcpp_result_gen;
 END_RCPP
 }
+// par_info
+void par_info();
+RcppExport SEXP _ordinalpatterns_par_info() {
+BEGIN_RCPP
+    Rcpp::RNGScope rcpp_rngScope_gen;
+    par_info();
+    return R_NilValue;
+END_RCPP
+}
 // pattern
 String pattern(NumericVector w);
 RcppExport SEXP _ordinalpatterns_pattern(SEXP wSEXP) {
@@ -93,6 +102,7 @@ static const R_CallMethodDef CallEntries[] = {
     {"_ordinalpatterns_op_empty", (DL_FUNC) &_ordinalpatterns_op_empty, 1},
     {"_ordinalpatterns_op_freq", (DL_FUNC) &_ordinalpatterns_op_freq, 4},
     {"_ordinalpatterns_orderp", (DL_FUNC) &_ordinalpatterns_orderp, 1},
+    {"_ordinalpatterns_par_info", (DL_FUNC) &_ordinalpatterns_par_info, 0},
     {"_ordinalpatterns_pattern", (DL_FUNC) &_ordinalpatterns_pattern, 1},
     {NULL, NULL, 0}
 };
