@@ -24,7 +24,8 @@
 #' @examples
 #' x = rnorm(1000)
 #' op(x, 3, 1)
-#'
+NULL
+
 op <- function(x, D = 3L, tau = 1L, threads = 1L) {
     .Call(`_ordinalpatterns_op`, x, D, tau, threads)
 }

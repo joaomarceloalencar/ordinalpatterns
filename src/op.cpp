@@ -63,19 +63,18 @@ StringVector op(NumericVector x, int D=3, int tau=1, int threads=1)
     // problem of 'stack imbalance', when R's garbage collector free the
     // memory used by its native data types in threads, generating
     // inconsistences with threads. 
-    //
         
     // defining the number of threads
     omp_set_num_threads(threads);
 
     // OpenMP parallel section
-    #pragma omp parallel shared(symbols) private(start, end, s)
+    #pragma omp parallel shared(symbols) private(start, end, s) num_threads(threads)
     {
-        // #pragma omp master
-        // {
-        //     Rprintf("MAX Threads: %d - NUM Procs: %d\n", 
-        //         omp_get_max_threads(), omp_get_num_procs());
-        // }
+        #pragma omp master
+        {
+            Rprintf("MAX Threads: %d - NUM Procs: %d\n", 
+                omp_get_max_threads(), omp_get_num_procs());
+        }
 
         // local variables per thread
         int i, j;
@@ -92,9 +91,9 @@ StringVector op(NumericVector x, int D=3, int tau=1, int threads=1)
         par_op_limits(tid, threads, n, D, tau, &start, &end);
 
         // DEBUG
-        // int num = omp_get_num_threads();
-        // Rprintf("tid: %d - num: %d - N: %d - D: %d - tau: %d - start: %d - end: %d\n", 
-        //         tid, num, n, D, tau, start, end);
+        int num = omp_get_num_threads();
+        Rprintf("tid: %d - num: %d - N: %d - D: %d - tau: %d - start: %d - end: %d\n", 
+                tid, num, n, D, tau, start, end);
 
         // TODO: ajustar as documentacoes contendo a informacao de threads
         

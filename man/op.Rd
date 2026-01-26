@@ -30,5 +30,4 @@ representing the patterns.
 \examples{
 x = rnorm(1000)
 op(x, 3, 1)
-
 }
