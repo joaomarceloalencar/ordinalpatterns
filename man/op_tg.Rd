@@ -11,7 +11,8 @@ op_tg(
   empty = FALSE,
   normalized = TRUE,
   markov = FALSE,
-  lag = 1
+  lag = 1,
+  threads = 1
 )
 }
 \arguments{
@@ -28,6 +29,8 @@ op_tg(
 \item{markov}{Normalization as a markov chain (rows sum up to 1)}
 
 \item{lag}{The lag to consider for the consecutive patterns in transition}
+
+\item{threads}{The number of threads used to parallelize with OpenMP}
 }
 \value{
 An 'igraph' graph corresponding to a transition graph of ordinal

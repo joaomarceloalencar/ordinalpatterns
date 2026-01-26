@@ -9,6 +9,7 @@ using namespace std;
 //' one of the D! patterns, that will be used for counting the frequency of
 //' patterns.
 //'  
+//' @name op_empty 
 //' @param D The embedding dimension
 //'
 //' @return A map with 0 values for each pattern

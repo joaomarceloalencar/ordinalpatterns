@@ -15,14 +15,14 @@
     frequency of the patterns.
 }
 \usage{
-op_freq(x, D=3, tau=1)
+op_freq(x, D=3, tau=1, threads=1)
 }
 \arguments{
     \item{x}{The time series (univariate vector) as numeric values, or the
         pre-computed list of patterns}
     \item{D}{The embedding dimension (size of sliding window)}
     \item{tau}{The embedding delay ('step' value)}
-
+    \item{threads}{The number of threads used to parallelize with OpenMP}
 }
 \value{
     A map <pattern, quantity> representing the frequency of each pattern

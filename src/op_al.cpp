@@ -15,17 +15,31 @@ using namespace Rcpp;
 //' If it is given a pre-computed list of symbols/patterns, this function only
 //' counts the frequency of the consecutive patterns.
 //' 
+//' Returns a map consisting of an adjacency list of the number of counted 
+//' transitions from one pattern to other patterns present in the ordinal patterns.
+//' 
+//' @name op_al
 //' @param x The time series (univariate vector) or the pre-computed symbols
 //' @param D The embedding dimension (size of sliding window)
 //' @param tau The embedding delay ('step' value)
 //' @param lag The lag/hop to consider for the consecutive patterns in transition
+//' @param threads The number of threads used to parallelize with OpenMP
 //'
-//' Returns a map consisting of an adjacency list of the number of counted 
-//' transitions from one pattern to other patterns present in the ordinal patterns.
+//' @usage
+//' op_al(x, D=3, tau=1, lag=1, threads=1)
+//'
+//' @examples
+//' # the first case, the function receives a time series to compute
+//' x = rnorm(1000)
+//' op_al(x, 3, 1, 1)
+//' # in the second case, the function receives the already computed list of
+//' # symbols/patterns
+//' Pi = op(x, 3, 1)
+//' op_al(Pi, 3, 1, 1)
 //
 // [[Rcpp::export]]
 std::map<std::string, std::map<std::string, int>> 
-op_al(SEXP &x, int D=3, int tau=1, int lag=1)
+op_al(SEXP &x, int D=3, int tau=1, int lag=1, int threads=1)
 {
     // the transition matrix
     // NOTE: the matrix initialization was removed, and this adjustment is made in R
@@ -40,7 +54,7 @@ op_al(SEXP &x, int D=3, int tau=1, int lag=1)
         // if it is given a numeric vector
         case REALSXP:
         {
-            symbols = op(Rcpp::as<Rcpp::NumericVector>(x), D, tau);
+            symbols = op(Rcpp::as<Rcpp::NumericVector>(x), D, tau, threads);
 
             break;
         }

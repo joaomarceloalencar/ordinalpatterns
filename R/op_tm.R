@@ -15,12 +15,13 @@
 #' @param normalized Returns as percentage
 #' @param markov Normalization as a markov chain (rows sum up to 1)
 #' @param lag The lag to consider for the consecutive patterns in transition
+#' @param threads The number of threads used to parallelize with OpenMP
 #'
 #' @return A D! x D! matrix corresponding to the transition matrix of the patterns
 #'
 #' @export
 op_tm <- function(x, D = 3, tau = 1,
-                              normalized = TRUE, markov = FALSE, lag = 1) {
+                              normalized = TRUE, markov = FALSE, lag = 1, threads = 1) {
     # the number of permutations
     dfact <- factorial(D)
 
@@ -40,7 +41,7 @@ op_tm <- function(x, D = 3, tau = 1,
     # of ordinalPatternsFreq function
 
     # counting transitions in Rcpp, via an adjacency list
-    L <- op_al(x, D, tau, lag)
+    L <- op_al(x, D, tau, lag, threads)
 
     # filling the matrix with the counting of patterns
     for (pattern in names(L)) {

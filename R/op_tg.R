@@ -17,6 +17,7 @@
 #' @param normalized Returns as percentage
 #' @param markov Normalization as a markov chain (rows sum up to 1)
 #' @param lag The lag to consider for the consecutive patterns in transition
+#' @param threads The number of threads used to parallelize with OpenMP
 #'
 #' @return An 'igraph' graph corresponding to a transition graph of ordinal
 #'  patterns
@@ -27,11 +28,11 @@
 #' x <- rnorm(1000)
 #' xtg <- op_tg(x, 3, 1)
 op_tg <- function(x, D = 3, tau = 1, empty = FALSE,
-                              normalized = TRUE, markov = FALSE, lag = 1)
+                              normalized = TRUE, markov = FALSE, lag = 1, threads = 1)
 {
     # adjacency matrix from bandt pompe transition
     A <- op_tm(x, D = D, tau = tau, normalized = normalized,
-        markov = markov, lag = lag)
+        markov = markov, lag = lag, threads = threads)
 
     # constructing the graph
     gA <- graph_from_adjacency_matrix(A, mode = "directed", weighted = TRUE)
