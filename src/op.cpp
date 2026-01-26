@@ -31,7 +31,8 @@ using namespace std;
 //' @examples
 //' x = rnorm(1000)
 //' op(x, 3, 1)
-//'
+//
+// [[Rcpp::plugins(openmp)]]
 // [[Rcpp::export]]
 StringVector op(NumericVector x, int D=3, int tau=1, int threads=1)
 {
