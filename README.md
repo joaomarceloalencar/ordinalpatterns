@@ -16,10 +16,28 @@ Patterns Transition Graph, detailed in Borges et al. (2019,
 measures from these transformations and for their visualization are also
 proposed.
 
+In this new version, the ordinalpatterns package enables parallel execution
+via OpenMP threads. The parallel implementation was added to the "op" function
+in C++ to parallelize the OP computation. 
+To perform the execution with parallel threads, it only needs the inclusion of
+the parameter threads=N, where N is the number of threads to execute in
+parallel. The default value for N is 1.
+
 ## Installation
 
+This package can be installed with devtools:
+
 ``` r
+library(devtools)
 devtools::install_github("labepi/ordinalpatterns")
+```
+
+Otherwise, for a cleaner installation, this package can be installed with
+remotes:
+
+``` r
+library(remotes)
+remotes::install_github("labepi/ordinalpatterns")
 ```
 
 ## How to use

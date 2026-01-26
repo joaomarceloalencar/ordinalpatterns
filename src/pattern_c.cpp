@@ -11,6 +11,7 @@ using namespace std;
 //' NOTE: This version is built with C++ native data types, removing the Rcpp
 //' data types.
 //'
+//' @name pattern_c
 //' @param w The sliding window to be permuted
 //'
 //' @return Returns the permutation pattern as a string

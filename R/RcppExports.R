@@ -7,14 +7,24 @@
 #' 'n' onto its sequence of ordinal patterns, according to the parameters of 
 #' embedding dimension 'D' and embedding delay 'tau'.
 #'
+#' The returned ordinal patterns consists of a vector of string symbols
+#' representing the patterns.
+#'
+#' @name op
 #' @param x The time series (univariate vector)
 #' @param D The embedding dimension (size of sliding window)
 #' @param tau The embedding delay ('step' value)
 #' @param threads The number of threads used to parallelize with OpenMP
 #'
 #' @return The list of symbols from the transformed dataset.
-NULL
-
+#'
+#' @usage
+#' op(x, D=3, tau=1, threads=1)
+#'
+#' @examples
+#' x = rnorm(1000)
+#' op(x, 3, 1)
+#'
 op <- function(x, D = 3L, tau = 1L, threads = 1L) {
     .Call(`_ordinalpatterns_op`, x, D, tau, threads)
 }
@@ -30,14 +40,27 @@ op <- function(x, D = 3L, tau = 1L, threads = 1L) {
 #' If it is given a pre-computed list of symbols/patterns, this function only
 #' counts the frequency of the consecutive patterns.
 #' 
+#' Returns a map consisting of an adjacency list of the number of counted 
+#' transitions from one pattern to other patterns present in the ordinal patterns.
+#' 
+#' @name op_al
 #' @param x The time series (univariate vector) or the pre-computed symbols
 #' @param D The embedding dimension (size of sliding window)
 #' @param tau The embedding delay ('step' value)
 #' @param lag The lag/hop to consider for the consecutive patterns in transition
 #' @param threads The number of threads used to parallelize with OpenMP
 #'
-#' Returns a map consisting of an adjacency list of the number of counted 
-#' transitions from one pattern to other patterns present in the ordinal patterns.
+#' @usage
+#' op_al(x, D=3, tau=1, lag=1, threads=1)
+#'
+#' @examples
+#' # the first case, the function receives a time series to compute
+#' x = rnorm(1000)
+#' op_al(x, 3, 1, 1)
+#' # in the second case, the function receives the already computed list of
+#' # symbols/patterns
+#' Pi = op(x, 3, 1)
+#' op_al(Pi, 3, 1, 1)
 NULL
 
 op_al <- function(x, D = 3L, tau = 1L, lag = 1L, threads = 1L) {
@@ -50,6 +73,7 @@ op_al <- function(x, D = 3L, tau = 1L, lag = 1L, threads = 1L) {
 #' one of the D! patterns, that will be used for counting the frequency of
 #' patterns.
 #'  
+#' @name op_empty 
 #' @param D The embedding dimension
 #'
 #' @return A map with 0 values for each pattern
@@ -83,12 +107,26 @@ op_freq <- function(x, D = 3L, tau = 1L, threads = 1L) {
 
 #' Ordering Permutation
 #'
+#' This function computes the necessary permutation in the elements of a given
+#' vector x, so they are sorted in ascending order with respect to their values.
+#'
 #' This function is a replacement to the R's order() function, but only
 #' works for the ascending order. NOTE: the built-in function order() beats 
 #' orderp() in execution time above n=100, wich is very impractal for an 
 #' embedding dimension D.
 #'
+#' @name orderp
 #' @param x a numeric vector to order
+#'
+#' @usage
+#' orderp(x)
+#'
+#' @examples
+#' # these values, to be ordered, must be permuted, keeping the 1st value in its
+#' # current position, but following by the 3rd value and, finally, the 2nd value,
+#' # thus, the necessary permutation corresponds to 1, 3, 2.
+#' x = c(-0.37694, 1.22490, 0.34387)
+#' orderp(x)
 #'
 #' @return A numeric vector with the order of the vector fields
 NULL
@@ -105,9 +143,25 @@ par_info <- function() {
 
 #' Compute a single ordinal pattern from a given sliding window
 #'
+#' Given a numeric vector w, consisting of a sliding window to be permutted,
+#' this functions compute the permutation order of the elements of w and
+#' create a string to represent the corresponding ordinal pattern. 
+#'
+#' @name pattern
 #' @param w The sliding window to be permuted
 #'
 #' @return Returns the permutation pattern as a string
+#'
+#' @usage
+#' pattern(w)	
+#'
+#' @examples
+#' # these values, to be ordered, must be permuted, keeping the 1st value in its
+#' # current position, but following by the 3rd value and, finally, the 2nd value,
+#' # thus, the necessary permutation corresponds to 1, 3, 2. Consequently, the
+#' # permutation pattern obtained is the pattern "132"
+#' x = c(-0.37694, 1.22490, 0.34387)
+#' pattern(x)
 NULL
 
 pattern <- function(w) {

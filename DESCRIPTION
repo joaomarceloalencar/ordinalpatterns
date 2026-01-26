@@ -1,8 +1,8 @@
 Package: ordinalpatterns
 Type: Package
 Title: Ordinal Patterns Transformations
-Version: 0.1
-Date: 2025-09-11
+Version: 0.2
+Date: 2026-01-25
 Authors@R: 
     c(person("Joao", "Borges", role = c("aut", "cre"), email =
         "joao.borges@ufrn.br", comment = c(ORCID = "0000-0001-6497-1613")),
@@ -22,6 +22,7 @@ Description: Provides functions for the Ordinal Patterns Transformations, a
  Functions for extracting information theory measures from these
  transformations and for their visualization are also proposed.
 License: MIT + file LICENSE
+URL: https://github.com/labepi/ordinalpatterns
 Encoding: UTF-8
 Roxygen: list(markdown = TRUE)
 RoxygenNote: 7.3.2

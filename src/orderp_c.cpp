@@ -14,6 +14,7 @@ using namespace std;
 //' NOTE: This version is built with C++ native data types, removing the Rcpp
 //' data types.
 //'
+//' @name orderp_c
 //' @param x a numeric vector to order
 //'
 //' @return A numeric vector with the order of the vector fields

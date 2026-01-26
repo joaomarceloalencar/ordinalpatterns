@@ -14,13 +14,24 @@ using namespace std;
 //' 'n' onto its sequence of ordinal patterns, according to the parameters of 
 //' embedding dimension 'D' and embedding delay 'tau'.
 //'
+//' The returned ordinal patterns consists of a vector of string symbols
+//' representing the patterns.
+//'
+//' @name op
 //' @param x The time series (univariate vector)
 //' @param D The embedding dimension (size of sliding window)
 //' @param tau The embedding delay ('step' value)
 //' @param threads The number of threads used to parallelize with OpenMP
 //'
 //' @return The list of symbols from the transformed dataset.
-//
+//'
+//' @usage
+//' op(x, D=3, tau=1, threads=1)
+//'
+//' @examples
+//' x = rnorm(1000)
+//' op(x, 3, 1)
+//'
 // [[Rcpp::export]]
 StringVector op(NumericVector x, int D=3, int tau=1, int threads=1)
 {
@@ -59,10 +70,6 @@ StringVector op(NumericVector x, int D=3, int tau=1, int threads=1)
     // OpenMP parallel section
     #pragma omp parallel shared(symbols) private(start, end, s)
     {
-        // TODO: ver se cria uma funcao para obter informacoes sobre a
-        // quantidade de processos disponiveis em uma maquina, antes de rodar a
-        // execucao em si, e com outras informacoes uteis tb
-
         // #pragma omp master
         // {
         //     Rprintf("MAX Threads: %d - NUM Procs: %d\n", 
@@ -102,6 +109,8 @@ StringVector op(NumericVector x, int D=3, int tau=1, int threads=1)
                 j++;
             }
 
+            // NOTE: maybe it is fixed by removing the Rprintf's debugs inside
+            // the parallel section
             // FIX: the following problem still exists, maybe it is necessary
             // to pass the parameters for pattern and orderp by reference, to
             // no create stacks, or freeing the space used by the stack after
