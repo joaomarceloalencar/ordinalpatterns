@@ -15,19 +15,20 @@
 #' @param D The embedding dimension (size of sliding window)
 #' @param tau The embedding delay ('step' value)
 #' @param threads The number of threads used to parallelize with OpenMP
+#' @param debug To print debug messages
 #'
 #' @return The list of symbols from the transformed dataset.
 #'
 #' @usage
-#' op(x, D=3, tau=1, threads=1)
+#' op(x, D=3, tau=1, threads=1, debug=FALSE)
 #'
 #' @examples
 #' x = rnorm(1000)
 #' op(x, 3, 1)
 NULL
 
-op <- function(x, D = 3L, tau = 1L, threads = 1L) {
-    .Call(`_ordinalpatterns_op`, x, D, tau, threads)
+op <- function(x, D = 3L, tau = 1L, threads = 1L, debug = FALSE) {
+    .Call(`_ordinalpatterns_op`, x, D, tau, threads, debug)
 }
 
 #' Ordinal Patterns Transition Matrix (adjacency list)
@@ -94,16 +95,30 @@ op_empty <- function(D = 3L) {
 #' a pre-computed list of symbols/patterns, this function only counts the
 #' frequency of the patterns.
 #'
+#' @name op_freq
 #' @param x The time series (univariate vector)
 #' @param D The embedding dimension (size of sliding window)
 #' @param tau The embedding delay ('step' value)
 #' @param threads The number of threads used to parallelize with OpenMP
+#' @param debug To print debug messages
+#'
+#' @usage
+#' op_freq(x, D=3, tau=1, threads=1, debug=FALSE)
+#'
+#' @examples
+#' # the first case, the function receives a time series to compute
+#' x = rnorm(1000)
+#' op_freq(x, 3, 1)
+#' # in the second case, the function receives the already computed list of
+#' # symbols/patterns
+#' Pi = op(x, 3, 1)
+#' op_freq(Pi, 3, 1)
 #'
 #' @return A map <pattern, quantity> representing the frequency of each pattern
 NULL
 
-op_freq <- function(x, D = 3L, tau = 1L, threads = 1L) {
-    .Call(`_ordinalpatterns_op_freq`, x, D, tau, threads)
+op_freq <- function(x, D = 3L, tau = 1L, threads = 1L, debug = FALSE) {
+    .Call(`_ordinalpatterns_op_freq`, x, D, tau, threads, debug)
 }
 
 #' Ordering Permutation

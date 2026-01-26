@@ -4,6 +4,7 @@
 #include "op_empty.h"
 
 using namespace Rcpp;
+using namespace std;
 
 //' Ordinal Patterns Frequency
 //'
@@ -16,15 +17,29 @@ using namespace Rcpp;
 //' a pre-computed list of symbols/patterns, this function only counts the
 //' frequency of the patterns.
 //'
+//' @name op_freq
 //' @param x The time series (univariate vector)
 //' @param D The embedding dimension (size of sliding window)
 //' @param tau The embedding delay ('step' value)
 //' @param threads The number of threads used to parallelize with OpenMP
+//' @param debug To print debug messages
+//'
+//' @usage
+//' op_freq(x, D=3, tau=1, threads=1, debug=FALSE)
+//'
+//' @examples
+//' # the first case, the function receives a time series to compute
+//' x = rnorm(1000)
+//' op_freq(x, 3, 1)
+//' # in the second case, the function receives the already computed list of
+//' # symbols/patterns
+//' Pi = op(x, 3, 1)
+//' op_freq(Pi, 3, 1)
 //'
 //' @return A map <pattern, quantity> representing the frequency of each pattern
 //
 // [[Rcpp::export]]
-std::map<std::string, int> op_freq(SEXP &x, int D = 3, int tau = 1, int threads=1) 
+std::map<std::string, int> op_freq(SEXP &x, int D = 3, int tau = 1, int threads=1, bool debug = false) 
 {
     std::map<std::string, int> perms = op_empty(D);
     StringVector symbols;
@@ -39,7 +54,7 @@ std::map<std::string, int> op_freq(SEXP &x, int D = 3, int tau = 1, int threads=
         // if it is given a numeric vector
         case REALSXP:
         {
-            symbols = op(Rcpp::as<Rcpp::NumericVector>(x), D, tau, threads);
+            symbols = op(Rcpp::as<Rcpp::NumericVector>(x), D, tau, threads, debug);
 
             break;
         }

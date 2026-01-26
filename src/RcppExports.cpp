@@ -11,8 +11,8 @@ Rcpp::Rostream<false>& Rcpp::Rcerr = Rcpp::Rcpp_cerr_get();
 #endif
 
 // op
-StringVector op(NumericVector x, int D, int tau, int threads);
-RcppExport SEXP _ordinalpatterns_op(SEXP xSEXP, SEXP DSEXP, SEXP tauSEXP, SEXP threadsSEXP) {
+StringVector op(NumericVector x, int D, int tau, int threads, bool debug);
+RcppExport SEXP _ordinalpatterns_op(SEXP xSEXP, SEXP DSEXP, SEXP tauSEXP, SEXP threadsSEXP, SEXP debugSEXP) {
 BEGIN_RCPP
     Rcpp::RObject rcpp_result_gen;
     Rcpp::RNGScope rcpp_rngScope_gen;
@@ -20,7 +20,8 @@ BEGIN_RCPP
     Rcpp::traits::input_parameter< int >::type D(DSEXP);
     Rcpp::traits::input_parameter< int >::type tau(tauSEXP);
     Rcpp::traits::input_parameter< int >::type threads(threadsSEXP);
-    rcpp_result_gen = Rcpp::wrap(op(x, D, tau, threads));
+    Rcpp::traits::input_parameter< bool >::type debug(debugSEXP);
+    rcpp_result_gen = Rcpp::wrap(op(x, D, tau, threads, debug));
     return rcpp_result_gen;
 END_RCPP
 }
@@ -51,8 +52,8 @@ BEGIN_RCPP
 END_RCPP
 }
 // op_freq
-std::map<std::string, int> op_freq(SEXP& x, int D, int tau, int threads);
-RcppExport SEXP _ordinalpatterns_op_freq(SEXP xSEXP, SEXP DSEXP, SEXP tauSEXP, SEXP threadsSEXP) {
+std::map<std::string, int> op_freq(SEXP& x, int D, int tau, int threads, bool debug);
+RcppExport SEXP _ordinalpatterns_op_freq(SEXP xSEXP, SEXP DSEXP, SEXP tauSEXP, SEXP threadsSEXP, SEXP debugSEXP) {
 BEGIN_RCPP
     Rcpp::RObject rcpp_result_gen;
     Rcpp::RNGScope rcpp_rngScope_gen;
@@ -60,7 +61,8 @@ BEGIN_RCPP
     Rcpp::traits::input_parameter< int >::type D(DSEXP);
     Rcpp::traits::input_parameter< int >::type tau(tauSEXP);
     Rcpp::traits::input_parameter< int >::type threads(threadsSEXP);
-    rcpp_result_gen = Rcpp::wrap(op_freq(x, D, tau, threads));
+    Rcpp::traits::input_parameter< bool >::type debug(debugSEXP);
+    rcpp_result_gen = Rcpp::wrap(op_freq(x, D, tau, threads, debug));
     return rcpp_result_gen;
 END_RCPP
 }
@@ -97,10 +99,10 @@ END_RCPP
 }
 
 static const R_CallMethodDef CallEntries[] = {
-    {"_ordinalpatterns_op", (DL_FUNC) &_ordinalpatterns_op, 4},
+    {"_ordinalpatterns_op", (DL_FUNC) &_ordinalpatterns_op, 5},
     {"_ordinalpatterns_op_al", (DL_FUNC) &_ordinalpatterns_op_al, 5},
     {"_ordinalpatterns_op_empty", (DL_FUNC) &_ordinalpatterns_op_empty, 1},
-    {"_ordinalpatterns_op_freq", (DL_FUNC) &_ordinalpatterns_op_freq, 4},
+    {"_ordinalpatterns_op_freq", (DL_FUNC) &_ordinalpatterns_op_freq, 5},
     {"_ordinalpatterns_orderp", (DL_FUNC) &_ordinalpatterns_orderp, 1},
     {"_ordinalpatterns_par_info", (DL_FUNC) &_ordinalpatterns_par_info, 0},
     {"_ordinalpatterns_pattern", (DL_FUNC) &_ordinalpatterns_pattern, 1},

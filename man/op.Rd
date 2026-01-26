@@ -4,7 +4,7 @@
 \alias{op}
 \title{Compute the Bandt and Pompe's Ordinal Patterns Transformation}
 \usage{
-op(x, D=3, tau=1, threads=1)
+op(x, D=3, tau=1, threads=1, debug=FALSE)
 }
 \arguments{
 \item{x}{The time series (univariate vector)}
@@ -14,6 +14,8 @@ op(x, D=3, tau=1, threads=1)
 \item{tau}{The embedding delay ('step' value)}
 
 \item{threads}{The number of threads used to parallelize with OpenMP}
+
+\item{debug}{To print debug messages}
 }
 \value{
 The list of symbols from the transformed dataset.

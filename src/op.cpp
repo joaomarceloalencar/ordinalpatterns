@@ -1,12 +1,17 @@
 #include <Rcpp.h>
 #include <vector>
 #include <omp.h>
+#include <chrono> 
 
 #include "pattern_c.h"
 #include "par_op_limits.h"
 
 using namespace Rcpp;
 using namespace std;
+
+using namespace std::chrono; 
+
+typedef std::chrono::high_resolution_clock::time_point TimeVar;
 
 //' Compute the Bandt and Pompe's Ordinal Patterns Transformation
 //'
@@ -22,11 +27,12 @@ using namespace std;
 //' @param D The embedding dimension (size of sliding window)
 //' @param tau The embedding delay ('step' value)
 //' @param threads The number of threads used to parallelize with OpenMP
+//' @param debug To print debug messages
 //'
 //' @return The list of symbols from the transformed dataset.
 //'
 //' @usage
-//' op(x, D=3, tau=1, threads=1)
+//' op(x, D=3, tau=1, threads=1, debug=FALSE)
 //'
 //' @examples
 //' x = rnorm(1000)
@@ -34,7 +40,7 @@ using namespace std;
 //
 // [[Rcpp::plugins(openmp)]]
 // [[Rcpp::export]]
-StringVector op(NumericVector x, int D=3, int tau=1, int threads=1)
+StringVector op(NumericVector x, int D=3, int tau=1, int threads=1, bool debug = false)
 {
     // the lenght of the vector
     int n = x.size();
@@ -72,12 +78,17 @@ StringVector op(NumericVector x, int D=3, int tau=1, int threads=1)
     {
         #pragma omp master
         {
-            Rprintf("MAX Threads: %d - NUM Procs: %d\n", 
+            if (debug)
+            {
+                Rprintf("MAX Threads: %d - NUM Procs: %d\n", 
                 omp_get_max_threads(), omp_get_num_procs());
+            }
         }
 
         // local variables per thread
         int i, j;
+
+        TimeVar t1, t2;
     
         // the sliding window
         vector<double> w(D);
@@ -91,9 +102,15 @@ StringVector op(NumericVector x, int D=3, int tau=1, int threads=1)
         par_op_limits(tid, threads, n, D, tau, &start, &end);
 
         // DEBUG
-        int num = omp_get_num_threads();
-        Rprintf("tid: %d - num: %d - N: %d - D: %d - tau: %d - start: %d - end: %d\n", 
+        if (debug)
+        {
+            t1 = high_resolution_clock::now(); 
+
+            int num = omp_get_num_threads();
+            Rprintf("tid: %d - num: %d - N: %d - D: %d - tau: %d - start: %d - end: %d\n", 
                 tid, num, n, D, tau, start, end);
+            // Rcout << "[" << tid  << "] started at: " << t1 << " s" << endl;
+        }
 
         // TODO: ajustar as documentacoes contendo a informacao de threads
         
@@ -124,6 +141,15 @@ StringVector op(NumericVector x, int D=3, int tau=1, int threads=1)
             // copying the pattern to the symbol list
             symbols[s] = pattern_c(w);
             // NOTE: using the thread-safe version of 'pattern' function
+        }
+
+        // DEBUG
+        if (debug)
+        {
+            t2 = high_resolution_clock::now(); 
+            auto dur = duration_cast<microseconds>(t2 - t1); 
+            Rcout << "[" << tid  << "] finished at: " << dur.count() << " mics" << endl;
+            // Rprintf("[%d] finished at %f\n", tid, dur.count());
         }
 
         // NOTE: maybe this is not necessary, but it's included to be safe with

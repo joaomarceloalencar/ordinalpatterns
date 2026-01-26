@@ -1,7 +1,7 @@
 Package: ordinalpatterns
 Type: Package
 Title: Ordinal Patterns Transformations
-Version: 0.2.2
+Version: 0.2.3
 Date: 2026-01-25
 Authors@R: 
     c(person("Joao", "Borges", role = c("aut", "cre"), email =
