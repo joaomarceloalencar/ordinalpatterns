@@ -28,6 +28,17 @@ embedding dimension 'D' and embedding delay 'tau'.
 \details{
 The returned ordinal patterns consists of a vector of string symbols
 representing the patterns.
+
+This is a version using OpenMP to parallelize the OP computation.
+In this version, it was necessary to use the thread-safe versions
+of functions 'pattern' and 'orderp', which are 'pattern_c' and
+'orderp_c', respectively. These versions only uses C++ native data
+types, removing the Rcpp data types. This was necessary to solve the
+problem of 'stack imbalance', when R's garbage collector free the
+memory used by its native data types in threads, generating
+inconsistences with threads. Also, this solves the problem of 'stack
+usage close to limit', due to the constant calls of stacking functions,
+such as "op -> pattern -> orderp", using Rcpp native data types.
 }
 \examples{
 x = rnorm(1000)

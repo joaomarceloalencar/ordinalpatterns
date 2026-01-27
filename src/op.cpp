@@ -21,6 +21,17 @@ typedef std::chrono::high_resolution_clock::time_point TimeVar;
 //'
 //' The returned ordinal patterns consists of a vector of string symbols
 //' representing the patterns.
+//' 
+//' This is a version using OpenMP to parallelize the OP computation.
+//' In this version, it was necessary to use the thread-safe versions
+//' of functions 'pattern' and 'orderp', which are 'pattern_c' and
+//' 'orderp_c', respectively. These versions only uses C++ native data
+//' types, removing the Rcpp data types. This was necessary to solve the
+//' problem of 'stack imbalance', when R's garbage collector free the
+//' memory used by its native data types in threads, generating
+//' inconsistences with threads. Also, this solves the problem of 'stack
+//' usage close to limit', due to the constant calls of stacking functions,
+//' such as "op -> pattern -> orderp", using Rcpp native data types.
 //'
 //' @name op
 //' @param x The time series (univariate vector)
@@ -42,8 +53,12 @@ typedef std::chrono::high_resolution_clock::time_point TimeVar;
 // [[Rcpp::export]]
 StringVector op(NumericVector x, int D=3, int tau=1, int threads=1, bool debug = false)
 {
+    // using a thread-safe version with the native C++ data type
+    std::vector<double> x_vec = Rcpp::as<std::vector<double>>(x); 
+    // TODO: check if there is a way to improve this "duplication of memory"
+
     // the lenght of the vector
-    int n = x.size();
+    int n = x_vec.size();
 
     // the number of symbols
     int sym_num = n-(D-1)*tau;
@@ -52,7 +67,8 @@ StringVector op(NumericVector x, int D=3, int tau=1, int threads=1, bool debug =
     //Rprintf("symnum: %d\n",sym_num);
     
     // the list of symbols to be returned
-    StringVector symbols(sym_num);
+    // NOTE: using the thread-safe standard C++ data type
+    std::vector<std::string> symbols(sym_num);
 
     // the limits of the looping in the time series
     int start, end;
@@ -112,8 +128,6 @@ StringVector op(NumericVector x, int D=3, int tau=1, int threads=1, bool debug =
             // Rcout << "[" << tid  << "] started at: " << t1 << " s" << endl;
         }
 
-        // TODO: ajustar as documentacoes contendo a informacao de threads
-        
         // discovering the sequences of order n
         for (s = start; s < (end-(D-1)*tau); s++)
         {
@@ -121,20 +135,11 @@ StringVector op(NumericVector x, int D=3, int tau=1, int threads=1, bool debug =
             j = 0;
             for(i = s; i <= (s+(D-1)*tau); i+=tau)
             {
-                //Rprintf("%d ",i);
-                w[j] = x[i];
+                // Rprintf("%d ",i);
+                // w[j] = x[i];
+                w[j] = x_vec[i]; // using the C++ native data type
                 j++;
             }
-
-            // NOTE: maybe it is fixed by removing the Rprintf's debugs inside
-            // the parallel section
-            // FIX: the following problem still exists, maybe it is necessary
-            // to pass the parameters for pattern and orderp by reference, to
-            // no create stacks, or freeing the space used by the stack after
-            // calling the functions
-            // FIX: Also, this solves the problem of 'stack
-            // usage close to limit', due to the constant calls of stacking functions,
-            // such as "op -> pattern -> orderp", using Rcpp native data types.
 
             //Rprintf("[%d] %d %f,%f,%f\n",tid,s,w[0],w[1],w[2]);
 
@@ -157,5 +162,6 @@ StringVector op(NumericVector x, int D=3, int tau=1, int threads=1, bool debug =
         #pragma omp barrier
     }
 
-    return symbols;
+    // converting back to Rcpp type
+    return Rcpp::wrap(symbols);
 }
