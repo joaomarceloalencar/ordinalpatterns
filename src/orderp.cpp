@@ -1,6 +1,7 @@
 #include <Rcpp.h>
 
 using namespace Rcpp;
+using namespace std;
 
 //' Ordering Permutation
 //'
@@ -40,7 +41,7 @@ NumericVector orderp(NumericVector x)
     int mi;
     
     // an array to control the already checked values
-    bool checked[n] = {false};
+    std::vector<bool> checked(n, false);
 
     // the return order
     NumericVector out(n);

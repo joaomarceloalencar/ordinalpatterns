@@ -31,7 +31,7 @@ vector<double> orderp_c(const vector<double> x)
     int mi;
     
     // an array to control the already checked values
-    bool checked[n] = {false};
+    std::vector<bool> checked(n, false);
 
     // the return order
     vector<double> out(n);

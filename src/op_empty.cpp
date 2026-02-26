@@ -19,12 +19,13 @@ std::map<std::string, int> op_empty(int D=3)
 {
     std::map<std::string, int> perms;
 
-    int i, itens[D];
+    int i;
+    std::vector<int> items(D);
 
-    // initializing the list of itens
+    // initializing the list of items
     for(i = 0; i < D; i++)
     {
-        itens[i] = i+1;
+        items[i] = i+1;
     }
 
     String s;
@@ -36,10 +37,10 @@ std::map<std::string, int> op_empty(int D=3)
         s = "";
         for(i = 0; i < D; i++)
         {
-            s += std::to_string(itens[i]);
+            s += std::to_string(items[i]);
         }
         perms[s] = 0;
-    } while ( std::next_permutation(itens,itens+D) );
+    } while ( std::next_permutation(items.begin(),items.end()) );
 
     //auto stop = high_resolution_clock::now();  
     //auto duration = duration_cast<microseconds>(stop - start); 

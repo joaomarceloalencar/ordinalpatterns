@@ -87,7 +87,8 @@ StringVector op(NumericVector x, int D=3, int tau=1, int threads=1, bool debug =
     // inconsistences with threads. 
         
     // defining the number of threads
-    omp_set_num_threads(threads);
+    // omp_set_num_threads(threads);
+    // NOTE: defining the number of threads as clause bellow
 
     // OpenMP parallel section
     #pragma omp parallel shared(symbols) private(start, end, s) num_threads(threads)

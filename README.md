@@ -23,6 +23,26 @@ To perform the execution with parallel threads, it only needs the inclusion of
 the parameter threads=N, where N is the number of threads to execute in
 parallel. The default value for N is 1.
 
+## Dependencies
+
+This package depends on the OpenMP multi-procrssing API. 
+
+The GCC compiler already supports OpenMP since version 4.2.
+
+However, for compiling with the Clang compiler, it may be necessary to install the OpenMP support.
+
+For Linux/Debian users:
+
+``` bash
+sudo apt-get install libomp-dev
+```
+
+For Mac users:
+
+``` bash
+brew install libomp
+```
+
 ## Installation
 
 This package can be installed with devtools:
@@ -47,7 +67,7 @@ remotes::install_github("labepi/ordinalpatterns")
 x <- rnorm(1000)
 
 # computing the Ordinal Patterns Probability Distribution
-xpd <- op_pd(x, D = 3, tau = 1)
+xpd <- op_pd(x, D = 3, tau = 1, threads=2)
 
 # computing information theoretic metrics
 # Shannon's permutation entropy
